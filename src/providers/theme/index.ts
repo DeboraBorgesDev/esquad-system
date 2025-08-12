@@ -1,11 +1,11 @@
-import { createTheme, type ThemeOptions} from '@mui/material/styles';
+import { createTheme, type ThemeOptions } from '@mui/material/styles';
 
 export type ThemeMode = 'light' | 'dark';
 
-const PRIMARY_MAIN = '#00648c';
-const SECONDARY_MAIN = '#ffb300'; 
-const ERROR_MAIN = '#d32f2f';
-const SUCCESS_MAIN = '#00be0aff'; 
+const PRIMARY_MAIN = '#00648c';     // Azul forte
+const SECONDARY_MAIN = '#0383b6ff';   // Verde-azulado (teal), harmônico com azul
+const ERROR_MAIN = '#d32f2f';       // Vermelho forte
+const SUCCESS_MAIN = '#28a745';     // Verde vibrante
 
 const baseOptions: Partial<ThemeOptions> = {
   palette: {
@@ -23,9 +23,11 @@ const baseOptions: Partial<ThemeOptions> = {
     },
   },
   typography: {
-    fontFamily: ` "Roboto", "Helvetica", "Arial", sans-serif`,
-    h1: { fontWeight: 700 },
-    h2: { fontWeight: 600 },
+    fontFamily: `"Roboto", "Helvetica", "Arial", sans-serif`,
+    h1: { fontWeight: 700, color: PRIMARY_MAIN },
+    h2: { fontWeight: 600, color: PRIMARY_MAIN },
+    body1: { color: 'rgba(0, 0, 0, 0.87)' },
+    body2: { color: 'rgba(0, 0, 0, 0.6)' },
   },
   components: {
     MuiButton: {
@@ -46,11 +48,11 @@ const lightOverrides: Partial<ThemeOptions> = {
   palette: {
     mode: 'light',
     background: {
-      default: '#f5f7fa',
+      default: '#f0f4f8',  // fundo claro, mais suave
       paper: '#ffffff',
     },
     text: {
-      primary: 'rgba(0,0,0,0.87)',
+      primary: 'rgba(0,0,0,0.87)',  // texto escuro padrão
       secondary: 'rgba(0,0,0,0.6)',
     },
     divider: 'rgba(0,0,0,0.12)',
@@ -65,7 +67,7 @@ const darkOverrides: Partial<ThemeOptions> = {
       paper: '#0b1220',
     },
     text: {
-      primary: '#ffffff',
+      primary: '#e1eaff',        // texto claro suave
       secondary: 'rgba(255,255,255,0.7)',
     },
     divider: 'rgba(255,255,255,0.12)',
@@ -99,6 +101,5 @@ export const getTheme = (mode: ThemeMode) => {
     },
   } as ThemeOptions);
 };
-
 
 export default getTheme;
