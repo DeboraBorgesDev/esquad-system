@@ -64,7 +64,7 @@ const LoginPage = () => {
           </Typography>
         </Box>
 
-        <Typography variant="body2"  sx={{ fontWeight: 300, fontSize: 16 }}>
+        <Typography variant="body2"  sx={{ fontWeight: 300, fontSize: 16, color: "#fff" }}>
           ESQUADSYSTEM é a solução completa para gerenciar e organizar seus orçamentos, pedidos e produção.
         </Typography>
       </Grid>
